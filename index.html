@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#126b45">
+<title>সিদ্দিক ষ্টোর | অনলাইন বাজার</title>
+<style>
+:root{--green:#126b45;--dark:#08452d;--gold:#f4bd4d;--bg:#f5f8f5;--ink:#18251e;--line:#dce7df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--dark),var(--green));color:#fff;padding:22px 16px 18px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:800}.sub{font-size:13px;opacity:.9;margin-top:4px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.adminbtn{background:#fff;color:var(--dark)}.hero{margin-top:18px;background:#ffffff18;border:1px solid #ffffff35;border-radius:16px;padding:15px}.hero strong{color:#ffe19a;font-size:19px}
+main{padding:18px 14px}.notice{background:#fff7df;border:1px solid #f1d58b;padding:12px;border-radius:12px;font-size:13px;margin-bottom:16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
+input,textarea{width:100%;padding:11px;border:1px solid #cbd8ce;border-radius:9px;font:inherit;background:#fff;color:#18251e}
+h2{font-size:20px;margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.product{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pic{height:105px;border-radius:10px;background:#edf4ee;display:grid;place-items:center;font-size:43px}.product h3{font-size:16px;margin:0}.price{font-weight:800;color:var(--green)}.add{background:var(--green);color:#fff;margin-top:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.muted{font-size:12px;color:#64736a}
+.cartline{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.qty button{padding:4px 9px;background:#e8f1ea}
+.primary{background:var(--green);color:#fff}.secondary{background:#e9f0eb;color:var(--dark)}.danger{background:#fbe8e5;color:#a12b1d}
+footer{text-align:center;padding:22px;color:#66756b;font-size:12px}
+#admin{display:none}dialog{border:0;border-radius:15px;width:min(94%,520px);padding:0;box-shadow:0 12px 50px #0004}dialog::backdrop{background:#0007}.modal{padding:18px}.modal h2{margin-top:0}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">🛒 সিদ্দিক ষ্টোর</div><div class="sub">কুচিয়ামোড়া বাজার, আতাইকুলা, পাবনা</div></div><button class="adminbtn" onclick="openAdmin()">অ্যাডমিন</button></div>
+ <div class="hero"><strong>আপনার নিত্যপ্রয়োজনীয় বাজার এখন অনলাইনে!</strong><div class="sub">পণ্য বেছে কার্টে যোগ করুন, তারপর WhatsApp-এ অর্ডার পাঠান।</div></div>
+</div></header>
+<main class="wrap">
+ <div class="notice">ক্রেতাকে কোনো অ্যাকাউন্ট খুলতে হবে না। পণ্য বেছে অর্ডার পাঠালেই হবে।</div>
+ <div class="toolbar"><h2>আমাদের পণ্য</h2><input id="search" placeholder="পণ্যের নাম লিখে খুঁজুন…" oninput="render()"></div>
+ <section id="products" class="grid"></section>
+ <section class="panel"><h2>🧺 আপনার বাজারের তালিকা</h2><div id="cart"><div class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</div></div><div class="field"><label>আপনার নাম (ঐচ্ছিক)</label><input id="buyer" placeholder="নাম লিখুন"></div><div class="field"><label>ডেলিভারির ঠিকানা</label><textarea id="address" rows="2" placeholder="গ্রাম/এলাকা ও বিস্তারিত ঠিকানা"></textarea></div><button class="primary" onclick="sendOrder()">WhatsApp-এ অর্ডার পাঠান</button></section>
+ <section id="admin" class="panel"><div class="row"><h2>অ্যাডমিন প্যানেল</h2><button class="secondary" onclick="closeAdmin()">বন্ধ করুন</button></div><p class="muted">এখান থেকে এই ব্রাউজারে পণ্য যোগ, দাম বদল বা মুছতে পারবেন। নিচের ডেমোটি এক ডিভাইসের জন্য; সবার ফোনে একই তথ্য দেখাতে অনলাইন ডেটাবেস ও নিরাপদ অ্যাডমিন লগইন যুক্ত করতে হবে।</p>
+ <div class="field"><label>পণ্যের নাম</label><input id="pname" placeholder="যেমন: মিনিকেট চাল"></div><div class="row"><div class="field"><label>দাম (টাকা)</label><input id="pprice" type="number" min="0" placeholder="দাম"></div><div class="field"><label>ইমোজি/ছবি চিহ্ন</label><input id="pemoji" placeholder="🍚" maxlength="4"></div></div><button class="primary" onclick="saveProduct()">পণ্য যোগ করুন</button><div id="manage" style="margin-top:12px"></div>
+ </section>
+</main>
+<footer>সিদ্দিক ষ্টোর · অনলাইন বাজার</footer>
+<dialog id="adminDialog"><div class="modal"><h2>অ্যাডমিন প্যানেল খুলুন</h2><p class="muted">এটি এখন একটি ডেমো প্যানেল। নিরাপদ অনলাইন অ্যাডমিন লগইন সেটআপ না হওয়া পর্যন্ত এখানে গোপন তথ্য দেবেন না।</p><button class="primary" onclick="document.getElementById('adminDialog').close();document.getElementById('admin').style.display='block';document.getElementById('admin').scrollIntoView({behavior:'smooth'})">ডেমো প্যানেল খুলুন</button> <button class="secondary" onclick="document.getElementById('adminDialog').close()">বাতিল</button></div></dialog>
+<script>
+const KEY='siddik_store_products_v1';
+const starter=[{id:1,name:'চাল',price:65,emoji:'🍚'},{id:2,name:'ডাল',price:120,emoji:'🫘'},{id:3,name:'সয়াবিন তেল',price:175,emoji:'🫗'},{id:4,name:'আটা',price:60,emoji:'🌾'},{id:5,name:'চিনি',price:140,emoji:'🧂'},{id:6,name:'লবণ',price:35,emoji:'🧂'}];
+let products=JSON.parse(localStorage.getItem(KEY)||'null')||starter;
+let cart={};
+function persist(){localStorage.setItem(KEY,JSON.stringify(products))}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.getElementById('products').innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<article class="product"><div class="pic">${p.emoji||'🛍️'}</div><h3>${esc(p.name)}</h3><div class="price">৳ ${Number(p.price).toLocaleString('bn-BD')}</div><button class="add" onclick="add(${p.id})">কার্টে যোগ করুন</button></article>`).join('')||'<p>কোনো পণ্য পাওয়া যায়নি।</p>';
+ renderCart();renderManage();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+ const items=Object.entries(cart).filter(([id,n])=>n>0);let total=0;
+ document.getElementById('cart').innerHTML=items.length?items.map(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return '';total+=p.price*n;return `<div class="cartline"><span>${esc(p.name)} × ${n}<br><b>৳ ${(p.price*n).toLocaleString('bn-BD')}</b></span><span class="qty"><button onclick="change(${id},-1)">−</button> ${n} <button onclick="change(${id},1)">+</button></span></div>`}).join('')+`<p><b>মোট: ৳ ${total.toLocaleString('bn-BD')}</b></p>`:'<div class="muted">এখনো কোনো পণ্য যোগ করা হয়নি।</div>';
+}
+function sendOrder(){
+ let lines=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{let p=products.find(x=>x.id==id);return p?`${p.name} × ${n} = ৳${p.price*n}`:''}).filter(Boolean);
+ if(!lines.length){alert('আগে কার্টে পণ্য যোগ করুন।');return}
+ let msg=`সিদ্দিক ষ্টোরে নতুন অর্ডার%0Aনাম: ${encodeURIComponent(document.getElementById('buyer').value||'দেওয়া হয়নি')}%0Aঠিকানা: ${encodeURIComponent(document.getElementById('address').value||'পরে জানাব')}%0A%0A${encodeURIComponent(lines.join('\n'))}`;
+ let total=Object.entries(cart).reduce((s,[id,n])=>{let p=products.find(x=>x.id==id);return s+(p?p.price*n:0)},0);
+ msg+=`%0Aমোট: ৳${total}`;
+ window.open('https://wa.me/8801767723285?text='+msg,'_blank');
+}
+function openAdmin(){document.getElementById('adminDialog').showModal()}
+function closeAdmin(){document.getElementById('admin').style.display='none'}
+function saveProduct(){
+ let name=document.getElementById('pname').value.trim(),price=Number(document.getElementById('pprice').value),emoji=document.getElementById('pemoji').value.trim()||'🛍️';
+ if(!name||!Number.isFinite(price)||price<0){alert('পণ্যের নাম ও সঠিক দাম লিখুন।');return}
+ products.push({id:Date.now(),name,price,emoji});persist();document.getElementById('pname').value='';document.getElementById('pprice').value='';document.getElementById('pemoji').value='';render();
+}
+function editPrice(id){let p=products.find(x=>x.id===id);let v=prompt(p.name+' এর নতুন দাম লিখুন',p.price);if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<0){alert('সঠিক দাম লিখুন');return}p.price=n;persist();render()}
+function removeProduct(id){if(!confirm('পণ্যটি মুছবেন?'))return;products=products.filter(p=>p.id!==id);delete cart[id];persist();render()}
+function renderManage(){let el=document.getElementById('manage');if(!el)return;el.innerHTML='<h3>পণ্যের তালিকা ও দাম</h3>'+products.map(p=>`<div class="cartline"><span>${esc(p.name)} — ৳${p.price}</span><span><button class="secondary" onclick="editPrice(${p.id})">দাম বদল</button> <button class="danger" onclick="removeProduct(${p.id})">মুছুন</button></span></div>`).join('')}
+render();
+</script>
+</body></html>
